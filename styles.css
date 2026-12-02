@@ -280,20 +280,22 @@ html.glass.claro {
 .glass.claro #toast, .claro #toast { background: #2A2833; }
 .nota svg.i { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 
-/* imagem do exercício: quadro vertical do vídeo ao lado do nome */
-.ex-topo { display: flex; gap: 14px; align-items: flex-start; }
-.ex-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+/* vídeo do exercício: caixa horizontal branca, vídeo vertical no meio */
+.ex-topo { display: block; }
+.ex-info { display: flex; flex-direction: column; gap: 4px; }
 .ex-info .ex-cab { align-items: center; }
 .ex-info .ultima { margin: 6px 0 0; }
 .ex-info .link { align-self: flex-start; }
 .ex .series { margin-top: 8px; }
-.capa { position: relative; width: 92px; aspect-ratio: 9 / 16; flex: none; border-radius: 16px; overflow: hidden; background: #fff; padding: 0;
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .35); }
-.capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.capa-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%;
+.ex-video { position: relative; display: flex; justify-content: center; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 12px; padding: 0; border: 0;
+  border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .35); }
+.ex-video img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.ex-video iframe { height: 100%; aspect-ratio: 9 / 16; border: 0; display: block; background: #fff; }
+.capa-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center; background: var(--grad); color: var(--on-grad); box-shadow: 0 6px 16px -4px var(--brilho, rgba(0,0,0,.4)); }
-.capa-play svg.i { width: 16px; height: 16px; margin-left: 2px; }
-button.capa:active { transform: scale(.97); }
+.capa-play svg.i { width: 18px; height: 18px; margin-left: 2px; }
+button.ex-video { cursor: pointer; }
+button.ex-video:active { transform: scale(.98); }
 .mini { width: 46px; height: 46px; border-radius: 12px; overflow: hidden; flex: none; background: #fff; }
 .mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
 
@@ -302,7 +304,7 @@ button.capa:active { transform: scale(.97); }
   box-shadow: 0 16px 40px -16px var(--brilho, rgba(0, 0, 0, .5)); }
 .player iframe { width: 100%; height: 100%; border: 0; display: block; }
 .player.sem-video { background: transparent; box-shadow: none; display: grid; place-items: center; }
-.player.sem-video .capa { width: 100%; height: 100%; }
+.player.sem-video img { width: 100%; height: 100%; object-fit: contain; background: #fff; border-radius: 24px; }
 
 /* janela do vídeo (os vídeos são verticais) */
 .video-fundo { position: fixed; inset: 0; z-index: 50; background: rgba(8, 6, 14, .82); display: grid; place-items: center;
