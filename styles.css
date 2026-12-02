@@ -280,20 +280,29 @@ html.glass.claro {
 .glass.claro #toast, .claro #toast { background: #2A2833; }
 .nota svg.i { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 
-/* fotos dos exercícios */
-.ex-foto { display: block; width: calc(100% + 28px); margin: -14px -14px 12px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px 22px 0 0; background: var(--s2); }
-.ex-capa { display: block; width: calc(100% - 28px); margin: 12px 14px 4px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; background: var(--s2); }
-.glass .ex-capa { box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .45); }
-.mini { width: 64px; height: 46px; border-radius: 12px; overflow: hidden; flex: none; background: var(--s2); }
-.mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* imagem do exercício: quadro vertical do vídeo ao lado do nome */
+.ex-topo { display: flex; gap: 14px; align-items: flex-start; }
+.ex-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ex-info .ex-cab { align-items: center; }
+.ex-info .ultima { margin: 6px 0 0; }
+.ex-info .link { align-self: flex-start; }
+.ex .series { margin-top: 8px; }
+.capa { position: relative; width: 92px; aspect-ratio: 9 / 16; flex: none; border-radius: 16px; overflow: hidden; background: #fff; padding: 0;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .35); }
+.capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.capa-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--grad); color: var(--on-grad); box-shadow: 0 6px 16px -4px var(--brilho, rgba(0,0,0,.4)); }
+.capa-play svg.i { width: 16px; height: 16px; margin-left: 2px; }
+button.capa:active { transform: scale(.97); }
+.mini { width: 46px; height: 46px; border-radius: 12px; overflow: hidden; flex: none; background: #fff; }
+.mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
 
-/* foto com vídeo: botão "Ver vídeo" por cima */
-button.com-video { position: relative; overflow: hidden; padding: 0; }
-button.com-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ver-video { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
-  border-radius: 999px; background: rgba(255, 255, 255, .92); color: #2A2238; font-size: 13px; font-weight: 700;
-  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .4); }
-.ver-video svg.i { width: 13px; height: 13px; color: var(--g1); }
+/* vídeo direto na página do exercício */
+.player { width: min(calc(100% - 28px), 300px); aspect-ratio: 9 / 16; margin: 8px auto 4px; border-radius: 24px; overflow: hidden; background: #000;
+  box-shadow: 0 16px 40px -16px var(--brilho, rgba(0, 0, 0, .5)); }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.player.sem-video { background: transparent; box-shadow: none; display: grid; place-items: center; }
+.player.sem-video .capa { width: 100%; height: 100%; }
 
 /* janela do vídeo (os vídeos são verticais) */
 .video-fundo { position: fixed; inset: 0; z-index: 50; background: rgba(8, 6, 14, .82); display: grid; place-items: center;

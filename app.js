@@ -20,12 +20,18 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const workout = id => T.find(w => w.id === id);
 const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
 const fmtW = n => (n == null ? '' : String(Math.round(n * 100) / 100).replace('.', ','));
-// capa do exercício (recortada dos prints da ficha); some sozinha se não existir
-// com vídeo: vira um botão que abre o vídeo de demonstração
-const foto = (k, cls, comVideo) => {
-  const v = comVideo && EXS[k] && EXS[k].v;
-  const img = `<img class="${v ? '' : cls}" src="imagens/${k}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
-  return v ? `<button class="${cls} com-video" data-video="${v}" aria-label="Ver vídeo do exercício">${img}<span class="ver-video">${ic('play')} Ver vídeo</span></button>` : img;
+// imagem do exercício: primeiro quadro do vídeo (vertical) ou, sem vídeo, a foto recortada do print
+const thumb = k => {
+  const v = EXS[k] && EXS[k].v;
+  return v ? `https://i.ytimg.com/vi/${encodeURIComponent(v)}/frame0.jpg` : `imagens/${k}.jpg`;
+};
+const imgEx = k => `<img src="${thumb(k)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+// capa vertical ao lado do nome; com vídeo, tocar abre o vídeo
+const capa = k => {
+  const v = EXS[k] && EXS[k].v;
+  return v
+    ? `<button class="capa" data-video="${v}" aria-label="Ver vídeo do exercício">${imgEx(k)}<span class="capa-play">${ic('play')}</span></button>`
+    : `<div class="capa">${imgEx(k)}</div>`;
 };
 const selo = w => (/\d+$/.test(w.nome) ? w.nome.match(/\d+$/)[0] : w.id === 'abd' ? 'AB' : ic('haltere'));
 
@@ -278,16 +284,18 @@ function viewFicha(wid) {
         const last = lastFor(ex.k);
         return `
         <div class="card ex">
-          ${foto(ex.k, 'ex-foto', true)}
-          <div class="ex-cab">
-            <div class="ex-num"><span>${i + 1}</span></div>
-            <div style="flex:1;min-width:0">
-              <h2>${esc(ex.n)}</h2>
+          <div class="ex-topo">
+            ${capa(ex.k)}
+            <div class="ex-info">
+              <div class="ex-cab">
+                <div class="ex-num"><span>${i + 1}</span></div>
+                <h2>${esc(ex.n)}</h2>
+              </div>
               <div class="alvo"><span>${ex.s} × ${esc(ex.r)}${ex.u === 's' ? 's' : ''}</span>${ex.i ? `<span>${ic('timer')} ${ex.i}s</span>` : ''}</div>
+              ${last ? `<div class="ultima">Última vez · ${ago(last.at)}<br><b>${esc(setsText(last.sets, ex))}</b></div>` : ''}
+              <a class="link" href="#/exercicio/${ex.k}">${ic('grafico')} evolução</a>
             </div>
-            <a class="ct-seta" href="#/exercicio/${ex.k}" aria-label="Evolução de ${esc(ex.n)}">${ic('grafico')}</a>
           </div>
-          ${last ? `<div class="ultima" style="margin-bottom:0">Última vez · ${ago(last.at)}<br><b>${esc(setsText(last.sets, ex))}</b></div>` : ''}
         </div>`;
       }).join('')}
     </div>
@@ -386,16 +394,18 @@ function exerciseCard(ex, idx, act) {
   const feito = e.sets.length && e.sets.every(s => s.d);
   return `
     <div class="card ex${feito ? ' feito' : ''}">
-      ${feito ? '' : foto(ex.k, 'ex-foto', true)}
-      <div class="ex-cab">
-        <div class="ex-num"><span>${idx + 1}</span>${feito ? ic('check') : ''}</div>
-        <div style="flex:1;min-width:0">
-          <h2>${esc(ex.n)}</h2>
+      <div class="ex-topo">
+        ${feito ? '' : capa(ex.k)}
+        <div class="ex-info">
+          <div class="ex-cab">
+            <div class="ex-num"><span>${idx + 1}</span>${feito ? ic('check') : ''}</div>
+            <h2>${esc(ex.n)}</h2>
+          </div>
           <div class="alvo"><span>${ex.s} × ${esc(ex.r)}${ex.u === 's' ? 's' : ''}</span>${ex.i ? `<span>${ic('timer')} ${ex.i}s</span>` : ''}</div>
+          <div class="ultima">${last ? `Última vez · ${ago(last.at)}<br><b>${esc(setsText(last.sets, ex))}</b>` : 'Primeira vez registrando este exercício'}
+            ${last && last.note ? `<br><span class="nota">${ic('nota')}</span>${esc(last.note)}` : ''}</div>
         </div>
       </div>
-      <div class="ultima">${last ? `Última vez · ${ago(last.at)}<br><b>${esc(setsText(last.sets, ex))}</b>` : 'Primeira vez registrando este exercício'}
-        ${last && last.note ? `<br><span class="nota">${ic('nota')}</span>${esc(last.note)}` : ''}</div>
       <table class="series">
         <tr><th>Série</th>${ex.nw ? '' : '<th>kg</th>'}<th>${ex.u === 's' ? 'seg' : 'reps'}</th><th></th></tr>
         ${e.sets.map((s, i) => {
@@ -511,7 +521,7 @@ function viewProgressList() {
         const last = lastFor(ex.k);
         return `
         <a class="card card-treino" href="#/exercicio/${ex.k}" style="padding:10px 14px 10px 10px">
-          <div class="mini">${foto(ex.k, '')}</div>
+          <div class="mini">${imgEx(ex.k)}</div>
           <div class="ct-txt"><div style="font-weight:600">${esc(ex.n)}</div>
             <div class="ct-sub">${last ? 'último ' + ago(last.at) : 'sem registros'}</div></div>
           ${best != null ? `<span class="recorde">${ic('trofeu')} ${fmtW(best)} kg</span>` : ''}
@@ -530,7 +540,10 @@ function viewExercise(k) {
   app.innerHTML = `
     <a class="voltar-link" href="javascript:history.back()">${ic('voltar')} Voltar</a>
     <div class="ola" style="padding-top:8px"><h1>${esc(ex.n)}</h1></div>
-    ${foto(k, 'ex-capa', true)}
+    ${ex.v && navigator.onLine
+      ? `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ex.v)}?playsinline=1&rel=0&loop=1&playlist=${encodeURIComponent(ex.v)}"
+           title="Vídeo: ${esc(ex.n)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+      : `<div class="player sem-video">${capa(k)}</div>`}
     ${pts.length ? `
     <div class="card-graf grad">
       <div class="rot">Recorde</div>
