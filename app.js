@@ -26,15 +26,13 @@ const thumb = k => {
   return v ? `https://i.ytimg.com/vi/${encodeURIComponent(v)}/frame0.jpg` : `imagens/${k}.jpg`;
 };
 const imgEx = k => `<img src="${thumb(k)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
-// vídeo no topo do cartão: caixa horizontal branca com o vídeo vertical no meio; tocar toca ali mesmo
+// capa vertical ao lado do nome; com vídeo, tocar abre o vídeo
 const capa = k => {
   const v = EXS[k] && EXS[k].v;
   return v
-    ? `<button class="ex-video" data-play="${v}" aria-label="Tocar vídeo do exercício">${imgEx(k)}<span class="capa-play">${ic('play')}</span></button>`
-    : `<div class="ex-video">${imgEx(k)}</div>`;
+    ? `<button class="capa" data-video="${v}" aria-label="Ver vídeo do exercício">${imgEx(k)}<span class="capa-play">${ic('play')}</span></button>`
+    : `<div class="capa">${imgEx(k)}</div>`;
 };
-const iframeVideo = (v, titulo) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${encodeURIComponent(v)}"
-  title="${titulo}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 const selo = w => (/\d+$/.test(w.nome) ? w.nome.match(/\d+$/)[0] : w.id === 'abd' ? 'AB' : ic('haltere'));
 
 // o mesmo exercício em treinos diferentes (ex: cadeira extensora) vira um só no histórico
@@ -545,7 +543,7 @@ function viewExercise(k) {
     ${ex.v && navigator.onLine
       ? `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ex.v)}?playsinline=1&rel=0&loop=1&playlist=${encodeURIComponent(ex.v)}"
            title="Vídeo: ${esc(ex.n)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-      : `<div class="player sem-video">${imgEx(k)}</div>`}
+      : `<div class="player sem-video">${capa(k)}</div>`}
     ${pts.length ? `
     <div class="card-graf grad">
       <div class="rot">Recorde</div>
@@ -715,16 +713,6 @@ function abrirVideo(id) {
   document.body.appendChild(fundo);
 }
 document.addEventListener('click', e => {
-  const p = e.target.closest('[data-play]');
-  if (p) {
-    e.preventDefault();
-    if (!navigator.onLine) { toast('Sem internet agora. O vídeo precisa de conexão.'); return; }
-    const caixa = document.createElement('div');
-    caixa.className = 'ex-video tocando';
-    caixa.innerHTML = iframeVideo(p.dataset.play, 'Vídeo do exercício');
-    p.replaceWith(caixa);
-    return;
-  }
   const b = e.target.closest('[data-video]');
   if (b) { e.preventDefault(); abrirVideo(b.dataset.video); }
 });

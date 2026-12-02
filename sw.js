@@ -1,6 +1,6 @@
 // Guarda o app no celular para abrir mesmo sem internet.
 // Sempre tenta a versão nova primeiro; sem internet, usa a cópia guardada.
-const CACHE = 'meu-treino-v7';
+const CACHE = 'meu-treino-v6';
 const ARQUIVOS = ['./', 'index.html', 'styles.css', 'icones.js', 'treinos.js', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png',
   ...['imagens/panturrilha-burrinho.jpg', 'imagens/mobilidade-inferior-quadril-tornozelo.jpg']];
 
