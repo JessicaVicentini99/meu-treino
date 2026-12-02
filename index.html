@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR" class="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0D14">
+<meta name="color-scheme" content="dark">
+<title>Meu Treino</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+
+<div id="descanso" role="timer" aria-live="polite">
+  <div class="anel">
+    <svg viewBox="0 0 60 60" aria-hidden="true">
+      <defs><linearGradient id="gradAnel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="var(--g1)"/><stop offset="1" stop-color="var(--g2)"/>
+      </linearGradient></defs>
+      <circle class="fundo" cx="30" cy="30" r="26"/>
+      <circle class="frente" id="anel" cx="30" cy="30" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"/>
+    </svg>
+    <span id="anel-ic"></span>
+  </div>
+  <div class="desc-txt"><small>Descanso</small><b id="desc-tempo">0:00</b></div>
+  <button class="desc-btn" id="desc-mais">+15s</button>
+  <button class="desc-btn" id="desc-pular">Pular</button>
+</div>
+
+<nav class="nav" id="nav"><div class="nav-in"></div></nav>
+<div id="toast"></div>
+
+<script src="icones.js"></script>
+<script src="treinos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
